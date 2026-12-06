@@ -1,0 +1,123 @@
+# ---------------------------------------------------------------------------
+# AURA — fraud intelligence platform
+# Rule: datasets, credentials and generated artefacts never enter Git.
+# ---------------------------------------------------------------------------
+
+# --- Secrets / environment -------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+.python-version
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+profile_default/
+ipython_config.py
+
+# --- Notebooks -------------------------------------------------------------
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# --- Data (never committed) ------------------------------------------------
+data/raw/*
+data/processed/*
+data/interim/*
+data/external/*
+!data/**/.gitkeep
+*.csv
+*.parquet
+*.feather
+*.arrow
+*.zip
+*.gz
+!data/**/.gitkeep
+
+# --- Model / experiment artefacts ------------------------------------------
+artifacts/
+model_artifacts/
+models/*.pkl
+models/*.joblib
+models/*.json
+models/*.ubj
+mlruns/
+mlartifacts/
+mlflow.db
+*.onnx
+*.shap
+*.explainer
+
+# --- Monitoring / reports ---------------------------------------------------
+reports/
+monitoring/reports/
+evidently_workspace/
+
+# --- Logs / temp ------------------------------------------------------------
+*.log
+logs/
+tmp/
+.cache/
+
+# --- Spark / Kafka ----------------------------------------------------------
+spark-warehouse/
+metastore_db/
+derby.log
+kafka-logs/
+*.crc
+*.lock
+
+# --- Airflow ----------------------------------------------------------------
+airflow.cfg
+airflow.db
+airflow-webserver.pid
+logs/airflow/
+
+# --- Node / Next.js ---------------------------------------------------------
+node_modules/
+.next/
+out/
+.turbo/
+.vercel/
+frontend/.env*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+
+# --- IDE / OS ---------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Freebuff / local tooling ----------------------------------------------
+.freebuff/
