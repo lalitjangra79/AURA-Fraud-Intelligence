@@ -1,0 +1,725 @@
+{
+  "phase": 7,
+  "generated_at_utc": "2026-12-06T14:38:19.981519+00:00",
+  "purpose": "Final out-of-sample evaluation of the frozen Phase 6 model.",
+  "model": {
+    "name": "xgboost",
+    "version": "phase6-selected-xgboost-1",
+    "bundle_dir": "artifacts\\models\\phase6_selected",
+    "bundle_version": "1",
+    "feature_count": 31,
+    "feature_names": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "amount_log1p",
+      "amount_log1p_scaled",
+      "hour_of_day"
+    ],
+    "test_partition_used_for_selection": false
+  },
+  "frozen_threshold": 0.449,
+  "threshold_source": "Phase 6 cost-sensitive selection on validation (illustrative FN/FP=100/1)",
+  "calibration": {
+    "applied": true,
+    "calibrator_training_brier_before": 1.1740248590340246e-05,
+    "calibrator_training_brier_after": 0.0,
+    "phase6_validation_brier_before": 0.00038309957522465846,
+    "phase6_validation_brier_after": 0.00029984507594894014,
+    "test_brier_calibrated": 0.000426625485613479,
+    "test_brier_raw": 0.00048767377701434874,
+    "calibrator": "IsotonicRegression(out_of_bounds='clip', y_min=0, y_max=1), fitted on training predictions"
+  },
+  "test_partition": {
+    "rows": 56962,
+    "fraud_cases": 75,
+    "legitimate_cases": 56887,
+    "fraud_rate": 0.001316667251852112,
+    "time_min_seconds": 145248.0,
+    "time_max_seconds": 172792.0,
+    "verified_against_phase4": true
+  },
+  "ranking_metrics": {
+    "average_precision": 0.7404907318552783,
+    "roc_auc": 0.8799704677694377
+  },
+  "threshold_metrics_at_frozen_threshold": {
+    "threshold": 0.449,
+    "support_positive": 75,
+    "support_negative": 56887,
+    "average_precision": 0.7404907318552783,
+    "roc_auc": 0.8799704677694377,
+    "precision": 0.890625,
+    "recall": 0.76,
+    "f1": 0.8201438848920863,
+    "accuracy": 0.9995611109160493,
+    "confusion_matrix": {
+      "true_positives": 57,
+      "false_positives": 7,
+      "true_negatives": 56880,
+      "false_negatives": 18
+    },
+    "false_positives": 7,
+    "false_negatives": 18,
+    "classification_report": {
+      "legitimate": {
+        "precision": 0.999683644416324,
+        "recall": 0.9998769490393236,
+        "f1-score": 0.9997802873841016,
+        "support": 56887.0
+      },
+      "fraud": {
+        "precision": 0.890625,
+        "recall": 0.76,
+        "f1-score": 0.8201438848920863,
+        "support": 75.0
+      },
+      "accuracy": 0.9995611109160493,
+      "macro avg": {
+        "precision": 0.945154322208162,
+        "recall": 0.8799384745196618,
+        "f1-score": 0.9099620861380939,
+        "support": 56962.0
+      },
+      "weighted avg": {
+        "precision": 0.9995400504706896,
+        "recall": 0.9995611109160493,
+        "f1-score": 0.9995437660156998,
+        "support": 56962.0
+      }
+    },
+    "undefined_metrics": [],
+    "metric_definitions": {
+      "average_precision": "Area under the precision-recall curve (sklearn average_precision_score). Primary ranking metric; threshold-free.",
+      "roc_auc": "Area under the ROC curve. Threshold-free but insensitive to class prevalence, so it is secondary here.",
+      "precision": "TP / (TP + FP) at the stated threshold.",
+      "recall": "TP / (TP + FN) at the stated threshold.",
+      "f1": "Harmonic mean of precision and recall at the stated threshold.",
+      "accuracy": "Informational only: (TP + TN) / N. At ~0.17 % prevalence it is dominated by the negative class and must never be used to rank models."
+    }
+  },
+  "derived_rates": {
+    "fraud_detection_rate_recall": 0.76,
+    "false_positive_rate": 0.00012305096067642872,
+    "true_positive_rate": 0.76
+  },
+  "uncertainty": {
+    "wilson_95_ci": {
+      "precision": [
+        0.7910135867310387,
+        0.945998866555832
+      ],
+      "recall_fraud_detection_rate": [
+        0.6522123385089702,
+        0.8424512633999708
+      ],
+      "false_positive_rate": [
+        5.9608241745134316e-05,
+        0.0002540003877494445
+      ]
+    },
+    "bootstrap": {
+      "replicates_requested": 1000,
+      "replicates_used": 1000,
+      "method": "Nonparametric bootstrap over test rows with replacement. Rows are not assumed independent across time; intervals are descriptive and may be optimistic.",
+      "average_precision_ci_95": [
+        0.6334069724540928,
+        0.8315409890781077
+      ],
+      "roc_auc_ci_95": [
+        0.8280178034395951,
+        0.9240268058531482
+      ],
+      "f1_ci_95": [
+        0.7454517221908527,
+        0.8831319842947749
+      ],
+      "brier_ci_95": [
+        0.00027247352022934785,
+        0.0006019390663800025
+      ]
+    },
+    "note": "The test partition contains only 75 fraud cases, so interval widths are large. Small differences between validation and test metrics should not be overinterpreted."
+  },
+  "confusion_matrix": {
+    "true_positives": 57,
+    "false_positives": 7,
+    "true_negatives": 56880,
+    "false_negatives": 18
+  },
+  "precision_recall_curve": {
+    "precision": [
+      0.001316667251852112,
+      0.8769230769230769,
+      0.890625,
+      0.8888888888888888,
+      0.9032258064516129,
+      0.9180327868852459,
+      0.9166666666666666,
+      0.9152542372881356,
+      0.9137931034482759,
+      0.9298245614035088,
+      0.9285714285714286,
+      0.9454545454545454,
+      0.9629629629629629,
+      0.9811320754716981,
+      0.9807692307692307,
+      0.9803921568627451,
+      0.98,
+      0.9795918367346939,
+      1.0
+    ],
+    "recall": [
+      1.0,
+      0.76,
+      0.76,
+      0.7466666666666667,
+      0.7466666666666667,
+      0.7466666666666667,
+      0.7333333333333333,
+      0.72,
+      0.7066666666666667,
+      0.7066666666666667,
+      0.6933333333333334,
+      0.6933333333333334,
+      0.6933333333333334,
+      0.6933333333333334,
+      0.68,
+      0.6666666666666666,
+      0.6533333333333333,
+      0.64,
+      0.0
+    ],
+    "thresholds": [
+      0.0,
+      0.20009521875760763,
+      0.5128139580807604,
+      0.7773967247394282,
+      0.7981916098134527,
+      0.9022764387906033,
+      0.9201747093546682,
+      0.9412750327989264,
+      0.941716647227041,
+      0.9603515222985682,
+      0.9776862817075154,
+      0.9794593566708679,
+      0.9795495602488503,
+      0.9935917149232589,
+      0.9944704161867708,
+      0.9965210674113278,
+      0.9965301225967624,
+      1.0
+    ]
+  },
+  "reliability_curve": {
+    "bin_centres": [
+      0.05,
+      0.15000000000000002,
+      0.25,
+      0.35000000000000003,
+      0.45,
+      0.55,
+      0.6500000000000001,
+      0.75,
+      0.8500000000000001,
+      0.95
+    ],
+    "empirical_positive_rate": [
+      0.0003163611438212911,
+      NaN,
+      0.0,
+      NaN,
+      NaN,
+      1.0,
+      NaN,
+      0.0,
+      NaN,
+      0.9180327868852459
+    ],
+    "counts": [
+      56897,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      61
+    ],
+    "n_bins": 10
+  },
+  "raw_probability_metrics": {
+    "threshold": 0.449,
+    "support_positive": 75,
+    "support_negative": 56887,
+    "average_precision": 0.7979402359520721,
+    "roc_auc": 0.9763212450413393,
+    "precision": 0.8142857142857143,
+    "recall": 0.76,
+    "f1": 0.7862068965517242,
+    "accuracy": 0.9994557775359011,
+    "confusion_matrix": {
+      "true_positives": 57,
+      "false_positives": 13,
+      "true_negatives": 56874,
+      "false_negatives": 18
+    },
+    "false_positives": 13,
+    "false_negatives": 18,
+    "classification_report": {
+      "legitimate": {
+        "precision": 0.9996836110525206,
+        "recall": 0.9997714767873151,
+        "f1-score": 0.999727541989295,
+        "support": 56887.0
+      },
+      "fraud": {
+        "precision": 0.8142857142857143,
+        "recall": 0.76,
+        "f1-score": 0.7862068965517242,
+        "support": 75.0
+      },
+      "accuracy": 0.9994557775359011,
+      "macro avg": {
+        "precision": 0.9069846626691174,
+        "recall": 0.8798857383936576,
+        "f1-score": 0.8929672192705096,
+        "support": 56962.0
+      },
+      "weighted avg": {
+        "precision": 0.9994395037132854,
+        "recall": 0.9994557775359011,
+        "f1-score": 0.9994464063478531,
+        "support": 56962.0
+      }
+    },
+    "undefined_metrics": [],
+    "metric_definitions": {
+      "average_precision": "Area under the precision-recall curve (sklearn average_precision_score). Primary ranking metric; threshold-free.",
+      "roc_auc": "Area under the ROC curve. Threshold-free but insensitive to class prevalence, so it is secondary here.",
+      "precision": "TP / (TP + FP) at the stated threshold.",
+      "recall": "TP / (TP + FN) at the stated threshold.",
+      "f1": "Harmonic mean of precision and recall at the stated threshold.",
+      "accuracy": "Informational only: (TP + TN) / N. At ~0.17 % prevalence it is dominated by the negative class and must never be used to rank models."
+    }
+  },
+  "comparison": {
+    "phase5_xgboost_validation": {
+      "average_precision": 0.7760915202238409,
+      "roc_auc": 0.9740252212252952,
+      "precision": 0.6056338028169014,
+      "recall": 0.7543859649122807,
+      "f1": 0.671875,
+      "accuracy_informational": 0.9992626016117422,
+      "false_positives": 28,
+      "false_negatives": 14,
+      "undefined_metrics": []
+    },
+    "phase6_selected_model": "xgboost",
+    "phase6_operating_threshold": 0.449,
+    "phase6_calibration": {
+      "brier_before": 0.00038309957522465846,
+      "brier_after": 0.00029984507594894014,
+      "applied": true,
+      "reason": "Calibrator reduces validation Brier score; calibrated probabilities are used."
+    },
+    "phase6_validation_at_operating_threshold": {
+      "threshold": 0.449,
+      "support_positive": 57,
+      "support_negative": 56900,
+      "average_precision": 0.733913645376309,
+      "roc_auc": 0.877173557796072,
+      "precision": 0.9347826086956522,
+      "recall": 0.7543859649122807,
+      "f1": 0.8349514563106796,
+      "accuracy": 0.9997015292238004,
+      "confusion_matrix": {
+        "true_positives": 43,
+        "false_positives": 3,
+        "true_negatives": 56897,
+        "false_negatives": 14
+      },
+      "false_positives": 3,
+      "false_negatives": 14,
+      "classification_report": {
+        "legitimate": {
+          "precision": 0.9997540018625574,
+          "recall": 0.9999472759226714,
+          "f1-score": 0.9998506295525037,
+          "support": 56900.0
+        },
+        "fraud": {
+          "precision": 0.9347826086956522,
+          "recall": 0.7543859649122807,
+          "f1-score": 0.8349514563106796,
+          "support": 57.0
+        },
+        "accuracy": 0.9997015292238004,
+        "macro avg": {
+          "precision": 0.9672683052791048,
+          "recall": 0.8771666204174761,
+          "f1-score": 0.9174010429315916,
+          "support": 56957.0
+        },
+        "weighted avg": {
+          "precision": 0.9996889814188804,
+          "recall": 0.9997015292238004,
+          "f1-score": 0.9996856058877254,
+          "support": 56957.0
+        }
+      },
+      "undefined_metrics": [],
+      "metric_definitions": {
+        "average_precision": "Area under the precision-recall curve (sklearn average_precision_score). Primary ranking metric; threshold-free.",
+        "roc_auc": "Area under the ROC curve. Threshold-free but insensitive to class prevalence, so it is secondary here.",
+        "precision": "TP / (TP + FP) at the stated threshold.",
+        "recall": "TP / (TP + FN) at the stated threshold.",
+        "f1": "Harmonic mean of precision and recall at the stated threshold.",
+        "accuracy": "Informational only: (TP + TN) / N. At ~0.17 % prevalence it is dominated by the negative class and must never be used to rank models."
+      }
+    },
+    "phase6_tuning": {
+      "random_forest": {
+        "model_name": "random_forest",
+        "best_params": {
+          "n_estimators": 200,
+          "max_depth": 12,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt"
+        },
+        "best_validation_average_precision": 0.7650895146918425,
+        "search_seconds": 530.5269402000122,
+        "random_seed": 42,
+        "n_trials": 8,
+        "trials": [
+          {
+            "params": {
+              "n_estimators": 200,
+              "max_depth": 8,
+              "min_samples_leaf": 1,
+              "max_features": "sqrt"
+            },
+            "validation_average_precision": 0.7548763296740421,
+            "validation_roc_auc": 0.9739669472450898,
+            "training_seconds": 57.577923199976794,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 200,
+              "max_depth": 8,
+              "min_samples_leaf": 2,
+              "max_features": "sqrt"
+            },
+            "validation_average_precision": 0.7619765433224472,
+            "validation_roc_auc": 0.9753775475595843,
+            "training_seconds": 39.13727269996889,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 200,
+              "max_depth": 12,
+              "min_samples_leaf": 1,
+              "max_features": "sqrt"
+            },
+            "validation_average_precision": 0.7650895146918425,
+            "validation_roc_auc": 0.9660080781919649,
+            "training_seconds": 45.082923399982974,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 200,
+              "max_depth": 12,
+              "min_samples_leaf": 2,
+              "max_features": "sqrt"
+            },
+            "validation_average_precision": 0.7613019849651719,
+            "validation_roc_auc": 0.9639543057996485,
+            "training_seconds": 42.87636949995067,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 400,
+              "max_depth": 8,
+              "min_samples_leaf": 1,
+              "max_features": "sqrt"
+            },
+            "validation_average_precision": 0.759409431527323,
+            "validation_roc_auc": 0.9794403847932661,
+            "training_seconds": 83.28219160006847,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 400,
+              "max_depth": 8,
+              "min_samples_leaf": 2,
+              "max_features": "sqrt"
+            },
+            "validation_average_precision": 0.763926215365301,
+            "validation_roc_auc": 0.9770980174513612,
+            "training_seconds": 79.54548400000203,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 400,
+              "max_depth": 12,
+              "min_samples_leaf": 1,
+              "max_features": "sqrt"
+            },
+            "validation_average_precision": 0.7633674741710635,
+            "validation_roc_auc": 0.965025899546758,
+            "training_seconds": 86.3224267999176,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 400,
+              "max_depth": 12,
+              "min_samples_leaf": 2,
+              "max_features": "sqrt"
+            },
+            "validation_average_precision": 0.761994524809928,
+            "validation_roc_auc": 0.9766176425245892,
+            "training_seconds": 96.70128779998049,
+            "error": null
+          }
+        ]
+      },
+      "xgboost": {
+        "model_name": "xgboost",
+        "best_params": {
+          "n_estimators": 500,
+          "max_depth": 5,
+          "learning_rate": 0.05,
+          "subsample": 0.9,
+          "colsample_bytree": 0.7
+        },
+        "best_validation_average_precision": 0.7873389330785364,
+        "search_seconds": 160.5806609999854,
+        "random_seed": 42,
+        "n_trials": 12,
+        "trials": [
+          {
+            "params": {
+              "n_estimators": 300,
+              "max_depth": 5,
+              "learning_rate": 0.03,
+              "subsample": 0.8,
+              "colsample_bytree": 0.8
+            },
+            "validation_average_precision": 0.782411472731074,
+            "validation_roc_auc": 0.9776974069620448,
+            "training_seconds": 8.922500499989837,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 500,
+              "max_depth": 5,
+              "learning_rate": 0.03,
+              "subsample": 0.9,
+              "colsample_bytree": 0.7
+            },
+            "validation_average_precision": 0.7777077482869302,
+            "validation_roc_auc": 0.975023587087226,
+            "training_seconds": 13.885138600016944,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 500,
+              "max_depth": 3,
+              "learning_rate": 0.05,
+              "subsample": 0.8,
+              "colsample_bytree": 0.8
+            },
+            "validation_average_precision": 0.7610658469463252,
+            "validation_roc_auc": 0.973546387938211,
+            "training_seconds": 16.006596800056286,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 500,
+              "max_depth": 3,
+              "learning_rate": 0.03,
+              "subsample": 0.8,
+              "colsample_bytree": 0.7
+            },
+            "validation_average_precision": 0.7756602825475035,
+            "validation_roc_auc": 0.9758369561866,
+            "training_seconds": 11.69400170003064,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 500,
+              "max_depth": 3,
+              "learning_rate": 0.03,
+              "subsample": 0.8,
+              "colsample_bytree": 0.8
+            },
+            "validation_average_precision": 0.7679073301759745,
+            "validation_roc_auc": 0.9741032281935066,
+            "training_seconds": 12.976084500085562,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 500,
+              "max_depth": 4,
+              "learning_rate": 0.05,
+              "subsample": 0.8,
+              "colsample_bytree": 0.7
+            },
+            "validation_average_precision": 0.7850899073861213,
+            "validation_roc_auc": 0.9823269509450252,
+            "training_seconds": 14.810993000050075,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 300,
+              "max_depth": 3,
+              "learning_rate": 0.03,
+              "subsample": 0.9,
+              "colsample_bytree": 0.8
+            },
+            "validation_average_precision": 0.7704251075877832,
+            "validation_roc_auc": 0.9740205963062313,
+            "training_seconds": 11.812116499990225,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 500,
+              "max_depth": 5,
+              "learning_rate": 0.03,
+              "subsample": 0.8,
+              "colsample_bytree": 0.7
+            },
+            "validation_average_precision": 0.7868661422434455,
+            "validation_roc_auc": 0.9771205253908056,
+            "training_seconds": 19.70176059997175,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 300,
+              "max_depth": 3,
+              "learning_rate": 0.05,
+              "subsample": 0.8,
+              "colsample_bytree": 0.7
+            },
+            "validation_average_precision": 0.7731596584589723,
+            "validation_roc_auc": 0.9767221656954336,
+            "training_seconds": 9.32572900003288,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 500,
+              "max_depth": 3,
+              "learning_rate": 0.05,
+              "subsample": 0.9,
+              "colsample_bytree": 0.7
+            },
+            "validation_average_precision": 0.7710518241129608,
+            "validation_roc_auc": 0.9733712576696575,
+            "training_seconds": 14.27031250006985,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 500,
+              "max_depth": 5,
+              "learning_rate": 0.05,
+              "subsample": 0.9,
+              "colsample_bytree": 0.7
+            },
+            "validation_average_precision": 0.7873389330785364,
+            "validation_roc_auc": 0.9801285727499769,
+            "training_seconds": 17.638771299971268,
+            "error": null
+          },
+          {
+            "params": {
+              "n_estimators": 300,
+              "max_depth": 4,
+              "learning_rate": 0.03,
+              "subsample": 0.8,
+              "colsample_bytree": 0.8
+            },
+            "validation_average_precision": 0.7779529018272131,
+            "validation_roc_auc": 0.97544476304998,
+            "training_seconds": 9.532755899941549,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  "verification": {
+    "bundle": {
+      "model_name": "xgboost",
+      "model_version": "phase6-selected-xgboost-1",
+      "bundle_version": "1",
+      "selected_threshold": 0.449,
+      "calibration_applied": true,
+      "phase6_validation_ap": "xgboost"
+    },
+    "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "phase4_preprocessor_sha256": "c253fb999cd16fc0193694fedf66f7ead73859994a749d64755ed8a09c4d0ba4",
+    "bundle_model_sha256": "35f8f09aa9359e3e7e34d8aecec5decc2925ec19c961ceef272630ebc0ee9452",
+    "bundle_metadata_sha256": "21fda6b69fdf83764baa9811f5ae7076f58666701fc3ff00109dcbeaf8b83ff3",
+    "train_brier_matches_phase6": true
+  },
+  "artifacts": {
+    "report_json": "docs\\reports\\final_test_evaluation.json",
+    "report_markdown": "docs\\reports\\final_test_evaluation.md",
+    "confusion_matrix_plot": "docs\\reports\\final_test_confusion_matrix.png",
+    "precision_recall_plot": "docs\\reports\\final_test_precision_recall.png",
+    "calibration_plot": "docs\\reports\\final_test_calibration.png",
+    "predictions": "artifacts\\evaluation\\phase7\\test_predictions.npz",
+    "evaluation_metadata": "artifacts\\evaluation\\phase7\\evaluation_metadata.json"
+  },
+  "limitations": [
+    "Test partition contains only 75 fraud cases; metric estimates have wide uncertainty.",
+    "Bootstrap intervals assume row-level resampling and may be optimistic for time-ordered transactions.",
+    "Cost assumptions are illustrative and are not real banking costs.",
+    "PCA components V1-V28 are anonymised; metrics describe model behaviour, not original financial features.",
+    "No production-readiness claim is made."
+  ]
+}

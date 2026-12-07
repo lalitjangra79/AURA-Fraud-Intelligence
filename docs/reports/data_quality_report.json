@@ -1,0 +1,621 @@
+{
+  "report_version": "1",
+  "generated_at_utc": "2026-12-06T11:05:12.183219+00:00",
+  "dataset": {
+    "name": "ULB Credit Card Fraud Detection",
+    "file_name": "creditcard.csv",
+    "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "file_size_bytes": 150828752,
+    "rows": 284807,
+    "columns": 31,
+    "schema_version": "1"
+  },
+  "contract": {
+    "version": "1",
+    "expected_column_count": 31,
+    "columns": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount",
+      "Class"
+    ],
+    "numeric_columns": [
+      "Time",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Amount"
+    ],
+    "time_column": "Time",
+    "amount_column": "Amount",
+    "label_column": "Class",
+    "label_domain": [
+      0,
+      1
+    ]
+  },
+  "validation": {
+    "is_valid": true,
+    "error_count": 0,
+    "warning_count": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "duplicate_rows",
+        "severity": "warning",
+        "message": "1081 fully duplicated row(s) detected. They are reported and preserved; raw data is never modified.",
+        "count": 1081,
+        "columns": []
+      }
+    ],
+    "issues": [
+      {
+        "code": "duplicate_rows",
+        "severity": "warning",
+        "message": "1081 fully duplicated row(s) detected. They are reported and preserved; raw data is never modified.",
+        "count": 1081,
+        "columns": []
+      }
+    ]
+  },
+  "missing_values": {
+    "total": 0,
+    "by_column": {}
+  },
+  "duplicates": {
+    "duplicate_rows": 1081,
+    "rows_after_dropping_duplicates": 283726,
+    "policy": "reported and preserved; raw data is never modified"
+  },
+  "class_distribution": {
+    "column": "Class",
+    "available": true,
+    "fraud": 492,
+    "legitimate": 284315,
+    "unknown": 0,
+    "fraud_percentage": 0.1727485630620034
+  },
+  "amount_statistics": {
+    "column": "Amount",
+    "available": true,
+    "count": 284807,
+    "missing": 0,
+    "min": 0.0,
+    "max": 25691.16,
+    "mean": 88.34961925093134,
+    "median": 22.0,
+    "zero_amount_rows": 1825
+  },
+  "time_statistics": {
+    "column": "Time",
+    "available": true,
+    "count": 284807,
+    "missing": 0,
+    "min": 0.0,
+    "max": 172792.0,
+    "mean": 94813.85957508067,
+    "median": 84692.0,
+    "span_hours": 47.99777777777778
+  },
+  "column_profile": [
+    {
+      "column": "Time",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 124592,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": 0.0,
+        "max": 172792.0,
+        "mean": 94813.85957508067,
+        "median": 84692.0
+      }
+    },
+    {
+      "column": "V1",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -56.407509631329,
+        "max": 2.45492999121121,
+        "mean": 1.1751608993193201e-15,
+        "median": 0.0181087991615309
+      }
+    },
+    {
+      "column": "V2",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -72.7157275629303,
+        "max": 22.0577289904909,
+        "mean": 3.384974329561085e-16,
+        "median": 0.0654855563960555
+      }
+    },
+    {
+      "column": "V3",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -48.3255893623954,
+        "max": 9.38255843282114,
+        "mean": -1.379536707896593e-15,
+        "median": 0.179846343563544
+      }
+    },
+    {
+      "column": "V4",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -5.68317119816995,
+        "max": 16.8753440335975,
+        "mean": 2.094852037917049e-15,
+        "median": -0.0198465294811989
+      }
+    },
+    {
+      "column": "V5",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -113.743306711146,
+        "max": 34.8016658766686,
+        "mean": 1.0218790428863653e-15,
+        "median": -0.0543358267364858
+      }
+    },
+    {
+      "column": "V6",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -26.1605059358433,
+        "max": 73.3016255459646,
+        "mean": 1.4944981002213093e-15,
+        "median": -0.274187076506651
+      }
+    },
+    {
+      "column": "V7",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -43.5572415712451,
+        "max": 120.589493945238,
+        "mean": -5.620334735875009e-16,
+        "median": 0.0401030827945351
+      }
+    },
+    {
+      "column": "V8",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -73.2167184552674,
+        "max": 20.0072083651213,
+        "mean": 1.1496139232471609e-16,
+        "median": 0.0223580364366631
+      }
+    },
+    {
+      "column": "V9",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -13.4340663182301,
+        "max": 15.5949946071278,
+        "mean": -2.4141892388190378e-15,
+        "median": -0.051428731550349
+      }
+    },
+    {
+      "column": "V10",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -24.5882624372475,
+        "max": 23.7451361206545,
+        "mean": 2.238553778322944e-15,
+        "median": -0.0929173835961975
+      }
+    },
+    {
+      "column": "V11",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -4.79747346479757,
+        "max": 12.0189131816199,
+        "mean": 1.7244208848707414e-15,
+        "median": -0.032757354499007
+      }
+    },
+    {
+      "column": "V12",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -18.6837146333443,
+        "max": 7.8483920756446,
+        "mean": -1.2454150835177577e-15,
+        "median": 0.140032588291332
+      }
+    },
+    {
+      "column": "V13",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -5.79188120632084,
+        "max": 7.12688295859376,
+        "mean": 8.23889978327132e-16,
+        "median": -0.0135680567852071
+      }
+    },
+    {
+      "column": "V14",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -19.2143254902614,
+        "max": 10.5267660517847,
+        "mean": 1.2134813634275587e-15,
+        "median": 0.0506013193100486
+      }
+    },
+    {
+      "column": "V15",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -4.49894467676621,
+        "max": 8.87774159774277,
+        "mean": 4.866698941746315e-15,
+        "median": 0.0480715497626106
+      }
+    },
+    {
+      "column": "V16",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -14.1298545174931,
+        "max": 17.3151115176278,
+        "mean": 1.4362190610566962e-15,
+        "median": 0.0664133205843014
+      }
+    },
+    {
+      "column": "V17",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -25.1627993693248,
+        "max": 9.25352625047285,
+        "mean": -3.768178970643472e-16,
+        "median": -0.0656757538072252
+      }
+    },
+    {
+      "column": "V18",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -9.49874592104677,
+        "max": 5.04106918541184,
+        "mean": 9.70785090742047e-16,
+        "median": -0.0036363123546992
+      }
+    },
+    {
+      "column": "V19",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -7.21352743017759,
+        "max": 5.59197142733558,
+        "mean": 1.0362492169269548e-15,
+        "median": 0.0037348229952574
+      }
+    },
+    {
+      "column": "V20",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -54.497720494566,
+        "max": 39.4209042482199,
+        "mean": 6.418677738129982e-16,
+        "median": -0.0624810924603664
+      }
+    },
+    {
+      "column": "V21",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -34.8303821448146,
+        "max": 27.2028391573154,
+        "mean": 1.6286197246001448e-16,
+        "median": -0.0294501676953819
+      }
+    },
+    {
+      "column": "V22",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -10.933143697655,
+        "max": 10.5030900899454,
+        "mean": -3.5765766501022783e-16,
+        "median": 0.0067819425282695
+      }
+    },
+    {
+      "column": "V23",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -44.8077352037913,
+        "max": 22.5284116897749,
+        "mean": 2.618565047396311e-16,
+        "median": -0.0111929302967212
+      }
+    },
+    {
+      "column": "V24",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -2.83662691870341,
+        "max": 4.58454913689817,
+        "mean": 4.473914184636868e-15,
+        "median": 0.0409760560572798
+      }
+    },
+    {
+      "column": "V25",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -10.2953970749851,
+        "max": 7.51958867870916,
+        "mean": 5.109395214431826e-16,
+        "median": 0.0165935016367397
+      }
+    },
+    {
+      "column": "V26",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -2.60455055280817,
+        "max": 3.5173456116238,
+        "mean": 1.6861004207625027e-15,
+        "median": -0.0521391080182019
+      }
+    },
+    {
+      "column": "V27",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -22.5656793207827,
+        "max": 31.6121981061363,
+        "mean": -3.661400594091869e-16,
+        "median": 0.0013421459786502
+      }
+    },
+    {
+      "column": "V28",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 275663,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": -15.4300839055349,
+        "max": 33.8478078188831,
+        "mean": -1.2274523659670207e-16,
+        "median": 0.011243831564982
+      }
+    },
+    {
+      "column": "Amount",
+      "dtype": "float64",
+      "missing": 0,
+      "distinct": 32767,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": 0.0,
+        "max": 25691.16,
+        "mean": 88.34961925093134,
+        "median": 22.0
+      }
+    },
+    {
+      "column": "Class",
+      "dtype": "int64",
+      "missing": 0,
+      "distinct": 2,
+      "numeric": {
+        "count": 284807,
+        "missing": 0,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.001727485630620034,
+        "median": 0.0
+      }
+    }
+  ],
+  "expected_columns": [
+    "Time",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28",
+    "Amount",
+    "Class"
+  ]
+}

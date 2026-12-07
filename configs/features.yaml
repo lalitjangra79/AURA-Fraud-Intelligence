@@ -1,0 +1,61 @@
+# Feature allowlist for AURA (Phase 4).
+#
+# A feature exists only if it is listed here. `Class` is the target and `Time` / raw `Amount` are
+# excluded, so the target and the split axis cannot reach a model by accident. `day_index` is
+# excluded on purpose: over a ~48-hour capture window it almost identifies the partition.
+#
+# `V1..V28` are anonymised PCA-style projections published with the dataset. They are passed
+# through unchanged and keep their source names; no original financial meaning is implied or
+# invented.
+
+version: 1
+target: Class
+time_column: Time
+
+passthrough:
+  - V1
+  - V2
+  - V3
+  - V4
+  - V5
+  - V6
+  - V7
+  - V8
+  - V9
+  - V10
+  - V11
+  - V12
+  - V13
+  - V14
+  - V15
+  - V16
+  - V17
+  - V18
+  - V19
+  - V20
+  - V21
+  - V22
+  - V23
+  - V24
+  - V25
+  - V26
+  - V27
+  - V28
+
+amount:
+  source: Amount
+  log1p_column: amount_log1p
+  scaled_column: amount_log1p_scaled
+  # Standard scaling of log1p(Amount), fitted on the training window only.
+  scaler: standard
+
+time:
+  hour_of_day_column: hour_of_day
+  seconds_per_hour: 3600
+  hours_per_day: 24
+
+excluded:
+  - Time       # ordering axis for the chronological split; not a stationary input
+  - Amount     # represented by amount_log1p and amount_log1p_scaled
+  - Class      # target
+  - day_index  # would encode the partition over a two-day window

@@ -1,0 +1,19 @@
+# Phase 6 bounded hyperparameter search spaces.
+# Values are intentionally small so the search runs on a student laptop.
+
+random_forest:
+  n_iter: 8
+  param_grid:
+    n_estimators: [200, 400]
+    max_depth: [8, 12]
+    min_samples_leaf: [1, 2]
+    max_features: ["sqrt"]
+
+xgboost:
+  n_iter: 12
+  param_grid:
+    n_estimators: [300, 500]
+    max_depth: [3, 4, 5]
+    learning_rate: [0.03, 0.05]
+    subsample: [0.8, 0.9]
+    colsample_bytree: [0.7, 0.8]

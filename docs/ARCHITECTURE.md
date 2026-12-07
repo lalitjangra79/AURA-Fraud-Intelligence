@@ -1,7 +1,12 @@
 # AURA — Architecture
 
-Status: Phase 1. This document describes the target architecture; components marked
-*(planned)* do not exist yet. Nothing here should be read as a claim that code is implemented.
+Status: Phase 8 implemented (full-stack platform added). Components marked *(planned)* do not exist yet; everything else is
+implemented. The real dataset was validated in place (**0 errors, 1 duplicate warning**), both
+Phase 3 notebooks were executed end to end on it, the Phase 4 pipeline builds chronological,
+train-fitted feature matrices from it, and Phase 5 trains Logistic Regression, Random Forest and
+XGBoost on the training window only and scores them on validation. `docs/DATA_NOTES.md` and
+`docs/reports/model_comparison.md` record the measured findings. The raw CSV is user-supplied,
+git-ignored and never committed.
 
 ---
 
@@ -78,59 +83,135 @@ Kaggle and never committed.
 
 ## 4. Component responsibilities and contracts
 
-### 4.1 `src/ingestion` (planned)
+### 4.1 `src/ingestion` (implemented, Phase 2)
 
-| Responsibility | Contract |
-| --- | --- |
-| Locate and verify the raw CSV, compute its SHA-256 | `load_raw_transactions(path) -> pd.DataFrame` with exactly 31 columns in canonical order |
-| Enforce the schema (dtype, nullability, label domain) | raises `DataValidationError` listing offending columns/rows |
-| Emit a dataset manifest (hash, row count, fraud rate, load time) | `DatasetManifest` dataclass, persisted to JSON |
+| Module | Responsibility | Contract |
+| --- | --- | --- |
+| `schema.py` | Column contract | `EXPECTED_COLUMNS` (31, canonical order), `check_schema(df) -> SchemaCheck`, `column_dtypes(df)`, `schema_contract()` |
+| `loader.py` | Read and fingerprint the raw file | `load_raw_transactions(path) -> pd.DataFrame`; `sha256_of_file(path)`; `fingerprint_file(path) -> FileFingerprint`; raises `DatasetNotFoundError` / `DatasetReadError` |
+| `validator.py` | Value-level checks | `validate_transactions(df, config) -> ValidationResult` with stable `QualityIssue.code`s and `error`/`warning` severities |
+| `manifest.py` | Provenance record | `build_manifest(df, path) -> DatasetManifest`, `write_manifest(manifest, path) -> Path` (JSON) |
+| `quality_report.py` | Review artefact | `build_quality_report(df, validation, manifest) -> dict`, `render_markdown(report)`, `write_quality_reports(report, json_path=..., markdown_path=...)` |
 
-Rules: never mutate raw files; ingestion is the only module that reads `data/raw`.
+Entry points: `scripts/download_data.py` (Kaggle CLI, refuses to overwrite without
+confirmation, prints manual steps when unavailable) and `scripts/generate_reports.py`
+(validate → manifest → reports; exit code 1 on blocking findings, 2 when the file is missing).
 
-### 4.2 `src/preprocessing` (planned)
+Validation rules, and why each severity was chosen:
 
-- **Validation:** schema, range checks (`Amount ≥ 0`, `Time ≥ 0`, `Class ∈ {0,1}`), duplicate
-  detection, missing-value audit, and a documented stance on PCA-feature outliers (keep them —
-  fraud is the outlier class).
-- **Splitting:** `chronological_split(df, fractions=(0.6, 0.2, 0.2)) -> SplitFrames` on the
-  sorted `Time` column, with an assertion that `max(train.Time) ≤ min(val.Time)` and likewise
-  for test. Fraction boundaries are recorded in the model bundle.
-- **Preprocessing objects:** `ColumnTransformer` (median impute + standard scale for `Amount`,
-  `log1p(Amount)` as an engineered feature, `Time`-derived features excluded from the raw
-  split-safe path) — fitted on the training window only.
+| Check | Code | Severity | Rationale |
+| --- | --- | --- | --- |
+| Empty frame | `empty_dataset` | error | Nothing can be validated |
+| Missing columns | `schema_missing_columns` | error | Not the contracted dataset |
+| Unexpected columns | `schema_unexpected_columns` | warning | Extra columns are ignored, not fatal |
+| Non-numeric dtype | `schema_dtype` | error | Breaks the numeric contract |
+| Missing values | `missing_values` | error (configurable) | Completeness is a hard expectation |
+| Duplicate rows | `duplicate_rows` | warning (configurable) | Real data contains duplicates; dropping them silently would change the data |
+| Text in numeric column | `non_numeric_values` | error | Corruption or wrong delimiter |
+| `±inf` | `infinite_values` | error | Unusable for modelling |
+| `Class ∉ {0,1}` | `invalid_label_values` | error | Label is not a binary fraud flag |
+| `Amount < 0` | `negative_amounts` | error (configurable) | Preserved and reported; refund vs. corruption is a human decision |
+| `Time` decreasing | `unsorted_time` | warning | Sorting belongs to the splitting stage, which records it |
 
-Explicit non-goals: no global scaler, no stratification across the time axis, no SMOTE applied
-to the test window.
+Rules: never mutate raw files; ingestion is the only module that reads `data/raw`. The
+validator reports and never repairs, so the manifest describes exactly the bytes on disk.
 
-### 4.3 `src/features` (planned)
+### 4.1b `src/analysis` (implemented, Phase 3)
 
-- `hour_of_day`, `day_index`, `seconds_since_window_start` from `Time` (dataset spans ~48 h).
-- Log-transformed amount, amount bucket, amount-vs-rolling-mean deviation computed **only from
-  past** observations (expanding window, `shift(1)`), never from future rows.
-- Optional unsupervised anomaly signals (Isolation Forest score) produced with a model fitted on
-  training data; used as a feature only if it does not leak the label.
-- Feature registry: names, dtype, transform, source column — serialised with the model.
+Read-only exploratory and inferential statistics. This package exists so that every number a
+notebook reports comes from a typed, unit-tested function rather than from ad-hoc cell code. It
+never fits a model, never resamples and never writes outside `docs/figures/`.
 
-### 4.4 `src/models` (planned)
+| Module | Responsibility | Contract |
+| --- | --- | --- |
+| `descriptive.py` | Describe the frame | `class_balance`, `numeric_overview`, `describe_by_class`, `amount_summary_by_class`, `add_time_features`, `hourly_profile`, `day_profile`, `duplicate_summary`, `missing_summary`, `label_correlation`, `correlation_matrix`, `outlier_summary`, `outlier_counts` |
+| `stats.py` | Quantify and test differences | `wilson_interval`, `cohens_d`, `cliffs_delta`, `mann_whitney`, `chi_square_independence`, `benjamini_hochberg`, `compare_feature`, `compare_features`, `bootstrap_mean_interval` |
 
-- `LogisticRegression` baseline (`class_weight="balanced"`, `StandardScaler` pipeline).
-- `RandomForestClassifier` (balanced subsample, depth-limited).
-- `XGBoost` primary candidate (`scale_pos_weight`, early stopping on the validation PR-AUC).
-- `IsolationForest` unsupervised benchmark (contamination from the training fraud rate).
-- A single `train_model(config, splits) -> TrainingResult` interface so every estimator is
-  interchangeable and evaluated identically.
-- Persistence: MLflow run + `artifacts/<run_name>/` bundle (`model.json|joblib`,
-  `preprocessor.joblib`, `threshold.json`, `metrics.json`, `feature_spec.json`,
-  `explainer/`).
+Design rules:
 
-### 4.5 `src/evaluation` (planned)
+- **Inputs are never mutated.** Every function returns a new frame, a value or a frozen
+  dataclass, so a notebook cannot corrupt the loaded dataset.
+- **Reports, not repairs.** Duplicates, outliers and missing values are counted; nothing is
+  dropped or imputed. Cleaning decisions belong to preprocessing and must be explicit.
+- **Non-parametric by default.** The data has ~0.17% positives, heavy ties and skewed marginals,
+  so the defaults are Mann-Whitney U with the asymptotic p-value, Cliff's delta, and
+  Benjamini-Hochberg correction whenever many features are tested at once.
+- **Bounded memory.** The bootstrap resamples in chunks, so a 284k-row sample does not allocate a
+  resamples-by-rows index matrix.
+- **Seeded and relative.** Notebooks seed NumPy and resolve every path from the project root.
 
-- Metrics: precision, recall, F1, PR-AUC (average precision), ROC-AUC, Brier score, confusion
-  matrix, and expected cost at a configured `cost_false_negative : cost_false_positive` ratio.
-- Threshold selection on validation only: maximise F1 **and** report the recall-at-FPR-budget
-  threshold; the chosen threshold is frozen into the bundle.
-- Reports: JSON (machine-readable, consumed by the API) and Markdown/PNG (human-readable).
+Consumers: `notebooks/01_eda.ipynb`, `notebooks/02_statistics.ipynb`, and the findings recorded
+in `docs/DATA_NOTES.md`. Tests: `tests/unit/test_analysis_*.py`.
+
+### 4.2 `src/preprocessing` (implemented, Phase 4)
+
+| Module | Responsibility | Contract |
+| --- | --- | --- |
+| `split.py` | Chronological partitioning, timestamp-group boundaries, per-partition summaries, split YAML | `SplitFractions`, `SplitConfig`, `chronological_split`, `assert_chronological_order`, `load_split_config`, `SplitResult`, `PartitionSummary` |
+| `preprocessor.py` | Train-fitted state and its serialisation | `AmountScaler`, `FittedPreprocessor`, `fit_preprocessor`, `transform_frame` |
+| `validation.py` | Pre-split audit, duplicate policy and cross-partition duplicate report | `audit_frame`, `assert_preprocessing_ready`, `duplicate_span_report` |
+
+Design rules:
+
+- **Fit once, on train.** `fit_preprocessor(train, spec)` accepts only a training frame and
+  returns a frozen object; validation and test are transformed with its numbers. Fitting on the
+  full file is not expressible through the API.
+- **Chronology is asserted, not assumed.** `chronological_split` sorts by `Time` (stable), snaps
+  each boundary forward to the next timestamp change, then requires
+  `max(train.Time) < min(val.Time) < max(val.Time) < min(test.Time)`, complete row coverage and
+  unique index labels.
+- **No row is dropped.** Duplicates are counted (1,081 redundant copies in 773 groups on the real
+  file) and their cross-partition span is reported; because identical rows share `Time`, the
+  measured span is zero. No SMOTE, no imputation, no outlier removal.
+- **Degenerate scales fail.** A near-constant training amount (standard deviation at floating
+  point noise) raises instead of producing amplified features.
+
+### 4.3 `src/features` (implemented, Phase 4)
+
+| Module | Responsibility | Contract |
+| --- | --- | --- |
+| `spec.py` | Declarative allowlist, target exclusion, YAML loading, frame validation | `FeatureSpec`, `AmountFeatures`, `TimeFeatures`, `load_feature_spec`, `default_feature_spec` |
+| `build.py` | Stateless column transforms and input-domain checks | `validate_feature_inputs`, `log1p_amount`, `hour_of_day`, `assemble_features`, `assert_no_forbidden_columns` |
+
+Feature set (31 columns, `configs/features.yaml`):
+
+- `V1`–`V28` passed through unchanged under their source names. They are anonymised PCA-style
+  projections: the specification says *which component* a model consumes, never what it means.
+- `amount_log1p` = `log1p(Amount)`, computed after the domain check `Amount ≥ 0` and finite.
+- `amount_log1p_scaled` = train-fitted z-score of `amount_log1p`.
+- `hour_of_day` = `(Time // 3600) % 24`, computed from the row's own `Time`.
+- Excluded: `Class` (target), `Time` (ordering axis), `Amount` (represented by the two
+  transforms), `day_index` (would encode the partition over a two-day window).
+
+Every transform is per-row, so a row's features cannot depend on another row's amount or time.
+The allowlist is validated at build time and once more against the produced frame.
+
+### 4.4 `src/models` (implemented, Phase 5)
+
+- `base.py`: `ModelConfig`, `TrainingResult`, `ModelError`, `ModelDependencyError`.
+- `config.py`: `ModelsConfig`, `load_models_config` (YAML; reserved keys rejected).
+- `baseline.py`: `build_logistic_regression` (`class_weight="balanced"`),
+  `build_random_forest` (`class_weight="balanced_subsample"`), `build_xgboost`
+  (`scale_pos_weight = n_negative / n_positive` from training labels only), `build_estimator`.
+- `trainer.py`: `train_and_evaluate` fits on the training partition only and scores validation;
+  `predict_scores`, `validate_feature_matrix`, `scale_pos_weight_from_labels`.
+- `persistence.py`: `save_bundle` / `load_bundle` writing `model.joblib` + `metadata.json`
+  (feature spec, preprocessor, dataset and preprocessing SHA-256, seed, config, versions,
+  timestamp, validation metrics, pickle/joblib trust warning).
+- `configs/models.yaml`: candidates, seed 42, threshold 0.5, primary metric average precision.
+- `scripts/train_models.py`: end-to-end training entry point; writes bundles to
+  `artifacts/models/` and reports to `docs/reports/`.
+- `IsolationForest` unsupervised benchmark and MLflow tracking remain planned (Phase 6+).
+
+### 4.5 `src/evaluation` (implemented, Phase 5)
+
+- `metrics.py`: `evaluate_predictions`, `ConfusionMatrix`, `EvaluationMetrics`,
+  `validate_scores`, `rank_by_average_precision`; fraud is the positive class; threshold 0.5
+  recorded explicitly; AP/ROC-AUC/precision/recall/F1/confusion/FP/FN and classification report;
+  undefined metrics stored as `None` and named; accuracy informational only.
+- `report.py`: `build_comparison_payload`, `render_markdown`; machine-readable comparison with
+  reproducibility and `test_partition_used: false`.
+- Threshold selection at a stated cost ratio and Brier score remain planned (Phase 7).
 
 ### 4.6 `src/explainability` (planned)
 

@@ -68,12 +68,17 @@ models/*.ubj
 mlruns/
 mlartifacts/
 mlflow.db
+# Local SQLite databases created by tests and probes (never committed).
+test_phase8.db
+/test_*.db
 *.onnx
 *.shap
 *.explainer
 
 # --- Monitoring / reports ---------------------------------------------------
-reports/
+# Generated monitoring output is ignored, but docs/reports/ holds review artefacts
+# (data quality report) that are committed on purpose.
+/reports/
 monitoring/reports/
 evidently_workspace/
 
@@ -121,3 +126,8 @@ desktop.ini
 
 # --- Freebuff / local tooling ----------------------------------------------
 .freebuff/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3

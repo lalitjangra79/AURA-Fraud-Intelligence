@@ -1,0 +1,33 @@
+# Keep the Docker build context small while preserving what the images need.
+# The dataset under data/raw IS required by the backend image (live simulation),
+# so it is deliberately not excluded here.
+.git
+.github
+.env
+.env.*
+!.env.example
+.venv
+venv
+__pycache__
+*.py[cod]
+.mypy_cache
+.ruff_cache
+.pytest_cache
+htmlcov
+.coverage
+*.log
+test_phase8.db
+test_simulation.db
+node_modules
+frontend/node_modules
+frontend/.next
+frontend/out
+data/processed
+data/external
+notebooks
+ide
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3

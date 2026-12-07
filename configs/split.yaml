@@ -1,0 +1,16 @@
+# Chronological split configuration (Phase 4).
+#
+# Fractions are the *requested* share of rows. The splitter snaps each boundary forward to the
+# start of the next Time group, so a partition can be a few rows larger or smaller than
+# rows x fraction. A single timestamp never appears in two partitions.
+#
+# Only the earliest window is used for fitting preprocessing; validation selects thresholds and
+# test is touched once, by the final model.
+
+time_column: Time
+label_column: Class
+
+fractions:
+  train: 0.60
+  validation: 0.20
+  test: 0.20

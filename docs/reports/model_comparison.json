@@ -1,0 +1,411 @@
+{
+  "phase": 5,
+  "generated_at_utc": "2026-12-06T13:10:43.423200+00:00",
+  "primary_metric": "average_precision",
+  "threshold": 0.5,
+  "selection_basis": "Validation partition only. Average precision (PR-AUC) ranks candidates; the test partition was not scored and no test label influenced training or selection.",
+  "dataset": {
+    "sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+    "rows": 284807
+  },
+  "split": {
+    "fractions_requested": {
+      "train": 0.6,
+      "validation": 0.2,
+      "test": 0.2
+    },
+    "source_rows": 284807,
+    "partitions": [
+      {
+        "partition": "train",
+        "rows": 170888,
+        "fraud_rows": 360,
+        "fraud_percentage": 0.2106642947427555,
+        "time_min_seconds": 0.0,
+        "time_max_seconds": 120396.0,
+        "time_span_hours": 33.443333333333335,
+        "row_id_min": 0,
+        "row_id_max": 170887
+      },
+      {
+        "partition": "validation",
+        "rows": 56957,
+        "fraud_rows": 57,
+        "fraud_percentage": 0.10007549554927403,
+        "time_min_seconds": 120397.0,
+        "time_max_seconds": 145247.0,
+        "time_span_hours": 6.902777777777778,
+        "row_id_min": 170888,
+        "row_id_max": 227844
+      },
+      {
+        "partition": "test",
+        "rows": 56962,
+        "fraud_rows": 75,
+        "fraud_percentage": 0.1316667251852112,
+        "time_min_seconds": 145248.0,
+        "time_max_seconds": 172792.0,
+        "time_span_hours": 7.651111111111111,
+        "row_id_min": 227845,
+        "row_id_max": 284806
+      }
+    ]
+  },
+  "preprocessing": {
+    "sha256": "c253fb999cd16fc0193694fedf66f7ead73859994a749d64755ed8a09c4d0ba4",
+    "fitted_rows": 170888,
+    "fitted_time_max_seconds": 120396.0
+  },
+  "library_versions": {
+    "python": "3.13.14",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "pyyaml": "6.0.4"
+  },
+  "models": [
+    {
+      "model_name": "xgboost",
+      "status": "trained",
+      "config": {
+        "name": "xgboost",
+        "params": {
+          "n_estimators": 400,
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "subsample": 0.9,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0,
+          "n_jobs": -1
+        },
+        "random_seed": 42
+      },
+      "training_seconds": 12.208384900004603,
+      "trained_at_utc": "2026-12-06T13:10:29.131058+00:00",
+      "threshold": 0.5,
+      "validation_metrics": {
+        "threshold": 0.5,
+        "support_positive": 57,
+        "support_negative": 56900,
+        "average_precision": 0.7760915202238409,
+        "roc_auc": 0.9740252212252952,
+        "precision": 0.6056338028169014,
+        "recall": 0.7543859649122807,
+        "f1": 0.671875,
+        "accuracy": 0.9992626016117422,
+        "confusion_matrix": {
+          "true_positives": 43,
+          "false_positives": 28,
+          "true_negatives": 56872,
+          "false_negatives": 14
+        },
+        "false_positives": 28,
+        "false_negatives": 14,
+        "classification_report": {
+          "legitimate": {
+            "precision": 0.9997538937524171,
+            "recall": 0.9995079086115993,
+            "f1-score": 0.9996308860492503,
+            "support": 56900.0
+          },
+          "fraud": {
+            "precision": 0.6056338028169014,
+            "recall": 0.7543859649122807,
+            "f1-score": 0.671875,
+            "support": 57.0
+          },
+          "accuracy": 0.9992626016117422,
+          "macro avg": {
+            "precision": 0.8026938482846593,
+            "recall": 0.87694693676194,
+            "f1-score": 0.8357529430246251,
+            "support": 56957.0
+          },
+          "weighted avg": {
+            "precision": 0.9993594761183541,
+            "recall": 0.9992626016117422,
+            "f1-score": 0.9993028827220947,
+            "support": 56957.0
+          }
+        },
+        "undefined_metrics": [],
+        "metric_definitions": {
+          "average_precision": "Area under the precision-recall curve (sklearn average_precision_score). Primary ranking metric; threshold-free.",
+          "roc_auc": "Area under the ROC curve. Threshold-free but insensitive to class prevalence, so it is secondary here.",
+          "precision": "TP / (TP + FP) at the stated threshold.",
+          "recall": "TP / (TP + FN) at the stated threshold.",
+          "f1": "Harmonic mean of precision and recall at the stated threshold.",
+          "accuracy": "Informational only: (TP + TN) / N. At ~0.17 % prevalence it is dominated by the negative class and must never be used to rank models."
+        }
+      },
+      "metric_row": {
+        "average_precision": 0.7760915202238409,
+        "roc_auc": 0.9740252212252952,
+        "precision": 0.6056338028169014,
+        "recall": 0.7543859649122807,
+        "f1": 0.671875,
+        "accuracy_informational": 0.9992626016117422,
+        "false_positives": 28,
+        "false_negatives": 14,
+        "undefined_metrics": []
+      },
+      "confusion_matrix": {
+        "true_positives": 43,
+        "false_positives": 28,
+        "true_negatives": 56872,
+        "false_negatives": 14
+      },
+      "artifact_dir": "artifacts\\models\\xgboost",
+      "reproducibility": {
+        "random_seed": 42,
+        "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+        "preprocessing_sha256": "c253fb999cd16fc0193694fedf66f7ead73859994a749d64755ed8a09c4d0ba4",
+        "library_versions": {
+          "python": "3.13.14",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "scikit-learn": "1.9.1",
+          "xgboost": "3.4.1",
+          "joblib": "1.6.0",
+          "pyyaml": "6.0.4"
+        }
+      }
+    },
+    {
+      "model_name": "random_forest",
+      "status": "trained",
+      "config": {
+        "name": "random_forest",
+        "params": {
+          "n_estimators": 300,
+          "max_depth": 12,
+          "min_samples_leaf": 2,
+          "max_features": "sqrt",
+          "n_jobs": -1
+        },
+        "random_seed": 42
+      },
+      "training_seconds": 106.04814619990066,
+      "trained_at_utc": "2026-12-06T13:08:41.909835+00:00",
+      "threshold": 0.5,
+      "validation_metrics": {
+        "threshold": 0.5,
+        "support_positive": 57,
+        "support_negative": 56900,
+        "average_precision": 0.7610336632706511,
+        "roc_auc": 0.9689003484105694,
+        "precision": 0.9512195121951219,
+        "recall": 0.6842105263157895,
+        "f1": 0.7959183673469388,
+        "accuracy": 0.9996488579103534,
+        "confusion_matrix": {
+          "true_positives": 39,
+          "false_positives": 2,
+          "true_negatives": 56898,
+          "false_negatives": 18
+        },
+        "false_positives": 2,
+        "false_negatives": 18,
+        "classification_report": {
+          "legitimate": {
+            "precision": 0.9996837444655281,
+            "recall": 0.9999648506151142,
+            "f1-score": 0.9998242777816827,
+            "support": 56900.0
+          },
+          "fraud": {
+            "precision": 0.9512195121951219,
+            "recall": 0.6842105263157895,
+            "f1-score": 0.7959183673469388,
+            "support": 57.0
+          },
+          "accuracy": 0.9996488579103534,
+          "macro avg": {
+            "precision": 0.975451628330325,
+            "recall": 0.8420876884654518,
+            "f1-score": 0.8978713225643107,
+            "support": 56957.0
+          },
+          "weighted avg": {
+            "precision": 0.9996352436449194,
+            "recall": 0.9996488579103534,
+            "f1-score": 0.9996202179313608,
+            "support": 56957.0
+          }
+        },
+        "undefined_metrics": [],
+        "metric_definitions": {
+          "average_precision": "Area under the precision-recall curve (sklearn average_precision_score). Primary ranking metric; threshold-free.",
+          "roc_auc": "Area under the ROC curve. Threshold-free but insensitive to class prevalence, so it is secondary here.",
+          "precision": "TP / (TP + FP) at the stated threshold.",
+          "recall": "TP / (TP + FN) at the stated threshold.",
+          "f1": "Harmonic mean of precision and recall at the stated threshold.",
+          "accuracy": "Informational only: (TP + TN) / N. At ~0.17 % prevalence it is dominated by the negative class and must never be used to rank models."
+        }
+      },
+      "metric_row": {
+        "average_precision": 0.7610336632706511,
+        "roc_auc": 0.9689003484105694,
+        "precision": 0.9512195121951219,
+        "recall": 0.6842105263157895,
+        "f1": 0.7959183673469388,
+        "accuracy_informational": 0.9996488579103534,
+        "false_positives": 2,
+        "false_negatives": 18,
+        "undefined_metrics": []
+      },
+      "confusion_matrix": {
+        "true_positives": 39,
+        "false_positives": 2,
+        "true_negatives": 56898,
+        "false_negatives": 18
+      },
+      "artifact_dir": "artifacts\\models\\random_forest",
+      "reproducibility": {
+        "random_seed": 42,
+        "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+        "preprocessing_sha256": "c253fb999cd16fc0193694fedf66f7ead73859994a749d64755ed8a09c4d0ba4",
+        "library_versions": {
+          "python": "3.13.14",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "scikit-learn": "1.9.1",
+          "xgboost": "3.4.1",
+          "joblib": "1.6.0",
+          "pyyaml": "6.0.4"
+        }
+      }
+    },
+    {
+      "model_name": "logistic_regression",
+      "status": "trained",
+      "config": {
+        "name": "logistic_regression",
+        "params": {
+          "C": 1.0,
+          "max_iter": 2000,
+          "solver": "lbfgs"
+        },
+        "random_seed": 42
+      },
+      "training_seconds": 2.761378400027752,
+      "trained_at_utc": "2026-12-06T13:08:38.927355+00:00",
+      "threshold": 0.5,
+      "validation_metrics": {
+        "threshold": 0.5,
+        "support_positive": 57,
+        "support_negative": 56900,
+        "average_precision": 0.7603500690293101,
+        "roc_auc": 0.9717839854469212,
+        "precision": 0.02271714922048998,
+        "recall": 0.8947368421052632,
+        "f1": 0.044309296264118156,
+        "accuracy": 0.9613743701388767,
+        "confusion_matrix": {
+          "true_positives": 51,
+          "false_positives": 2194,
+          "true_negatives": 54706,
+          "false_negatives": 6
+        },
+        "false_positives": 2194,
+        "false_negatives": 6,
+        "classification_report": {
+          "legitimate": {
+            "precision": 0.9998903348442755,
+            "recall": 0.9614411247803163,
+            "f1-score": 0.9802888578289073,
+            "support": 56900.0
+          },
+          "fraud": {
+            "precision": 0.02271714922048998,
+            "recall": 0.8947368421052632,
+            "f1-score": 0.044309296264118156,
+            "support": 57.0
+          },
+          "accuracy": 0.9613743701388767,
+          "macro avg": {
+            "precision": 0.5113037420323827,
+            "recall": 0.9280889834427897,
+            "f1-score": 0.5122990770465127,
+            "support": 56957.0
+          },
+          "weighted avg": {
+            "precision": 0.9989124239363879,
+            "recall": 0.9613743701388767,
+            "f1-score": 0.9793521716444313,
+            "support": 56957.0
+          }
+        },
+        "undefined_metrics": [],
+        "metric_definitions": {
+          "average_precision": "Area under the precision-recall curve (sklearn average_precision_score). Primary ranking metric; threshold-free.",
+          "roc_auc": "Area under the ROC curve. Threshold-free but insensitive to class prevalence, so it is secondary here.",
+          "precision": "TP / (TP + FP) at the stated threshold.",
+          "recall": "TP / (TP + FN) at the stated threshold.",
+          "f1": "Harmonic mean of precision and recall at the stated threshold.",
+          "accuracy": "Informational only: (TP + TN) / N. At ~0.17 % prevalence it is dominated by the negative class and must never be used to rank models."
+        }
+      },
+      "metric_row": {
+        "average_precision": 0.7603500690293101,
+        "roc_auc": 0.9717839854469212,
+        "precision": 0.02271714922048998,
+        "recall": 0.8947368421052632,
+        "f1": 0.044309296264118156,
+        "accuracy_informational": 0.9613743701388767,
+        "false_positives": 2194,
+        "false_negatives": 6,
+        "undefined_metrics": []
+      },
+      "confusion_matrix": {
+        "true_positives": 51,
+        "false_positives": 2194,
+        "true_negatives": 54706,
+        "false_negatives": 6
+      },
+      "artifact_dir": "artifacts\\models\\logistic_regression",
+      "reproducibility": {
+        "random_seed": 42,
+        "dataset_sha256": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89",
+        "preprocessing_sha256": "c253fb999cd16fc0193694fedf66f7ead73859994a749d64755ed8a09c4d0ba4",
+        "library_versions": {
+          "python": "3.13.14",
+          "numpy": "2.5.5",
+          "pandas": "3.1.2",
+          "scikit-learn": "1.9.1",
+          "xgboost": "3.4.1",
+          "joblib": "1.6.0",
+          "pyyaml": "6.0.4"
+        }
+      }
+    }
+  ],
+  "ranking_by_validation_average_precision": [
+    {
+      "rank": 1,
+      "model_name": "xgboost",
+      "average_precision": 0.7760915202238409
+    },
+    {
+      "rank": 2,
+      "model_name": "random_forest",
+      "average_precision": 0.7610336632706511
+    },
+    {
+      "rank": 3,
+      "model_name": "logistic_regression",
+      "average_precision": 0.7603500690293101
+    }
+  ],
+  "best_model": "xgboost",
+  "best_model_note": "xgboost has the highest validation average precision (0.7761 vs 0.7610). This is a validation-window comparison, not a test result and not a production claim.",
+  "test_partition_used": false,
+  "imbalance_strategy": {
+    "logistic_regression": "class_weight='balanced'",
+    "random_forest": "class_weight='balanced_subsample'",
+    "xgboost": "scale_pos_weight = n_negative / n_positive from training labels",
+    "resampling": "none (no SMOTE in this phase)"
+  }
+}

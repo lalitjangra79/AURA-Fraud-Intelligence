@@ -1,0 +1,27 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+COPY pyproject.toml ./
+COPY README.md ./
+COPY src ./src
+COPY api ./api
+COPY scripts ./scripts
+COPY configs ./configs
+COPY docs ./docs
+COPY artifacts ./artifacts
+# The live simulation replays real transactions, so the dataset must exist in the image
+# at the configured CREDITCARD_DATA_FILE path (default data/raw/creditcard.csv).
+COPY data/raw ./data/raw
+
+RUN pip install --no-cache-dir --index-url https://pypi.org/simple --default-timeout=600 --retries=10 -e ".[core,ml,api]"
+
+EXPOSE 8000
+
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+
+

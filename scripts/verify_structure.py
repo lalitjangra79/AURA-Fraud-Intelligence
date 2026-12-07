@@ -24,6 +24,7 @@ REQUIRED_DIRECTORIES: tuple[str, ...] = (
     "data/processed",
     "data/external",
     "notebooks",
+    "src/analysis",
     "src/ingestion",
     "src/preprocessing",
     "src/features",
@@ -40,6 +41,7 @@ REQUIRED_DIRECTORIES: tuple[str, ...] = (
     "configs",
     "docker",
     "docs",
+    "docs/reports",
     "scripts",
     ".github/workflows",
 )
@@ -52,6 +54,44 @@ REQUIRED_FILES: tuple[str, ...] = (
     "pyproject.toml",
     "docs/ARCHITECTURE.md",
     "docs/DEVELOPMENT_PLAN.md",
+    "src/ingestion/loader.py",
+    "src/ingestion/schema.py",
+    "src/ingestion/validator.py",
+    "src/ingestion/manifest.py",
+    "src/ingestion/quality_report.py",
+    "scripts/download_data.py",
+    "scripts/generate_reports.py",
+    "src/analysis/descriptive.py",
+    "src/analysis/stats.py",
+    "notebooks/01_eda.ipynb",
+    "notebooks/02_statistics.ipynb",
+    "docs/DATA_NOTES.md",
+    "configs/split.yaml",
+    "configs/features.yaml",
+    "configs/models.yaml",
+    "configs/thresholds.yaml",
+    "configs/tuning.yaml",
+    "src/preprocessing/split.py",
+    "src/preprocessing/preprocessor.py",
+    "src/preprocessing/validation.py",
+    "src/features/spec.py",
+    "src/features/build.py",
+    "scripts/build_features.py",
+    "src/evaluation/metrics.py",
+    "src/evaluation/report.py",
+    "src/evaluation/threshold.py",
+    "src/evaluation/calibration.py",
+    "src/models/base.py",
+    "src/models/config.py",
+    "src/models/baseline.py",
+    "src/models/trainer.py",
+    "src/models/persistence.py",
+    "src/models/tuning.py",
+    "src/models/optimization.py",
+    "src/explainability/explainer.py",
+    "scripts/train_models.py",
+    "scripts/optimize_models.py",
+    "scripts/evaluate_test.py",
 )
 
 # Files that must never be tracked, with the ignore rule that covers them.
@@ -165,6 +205,7 @@ def _check_pyproject(root: Path) -> list[CheckResult]:
         return [CheckResult(name="pyproject:parse", ok=False, detail=str(exc))]
 
     project = data.get("project", {})
+    extra_names = set(project.get("optional-dependencies", {}))
     results = [
         CheckResult("pyproject:parse", True, ""),
         CheckResult(
@@ -179,9 +220,10 @@ def _check_pyproject(root: Path) -> list[CheckResult]:
         ),
         CheckResult(
             "pyproject:extras",
-            {"core", "ml", "api", "spark", "streaming", "dev"}
-            <= set(project.get("optional-dependencies", {})),
-            "missing one or more dependency extras (core, ml, api, spark, streaming, dev)",
+            {"core", "ml", "api", "spark", "streaming", "download", "analysis", "dev"}
+            <= extra_names,
+            "missing one or more dependency extras "
+            "(core, ml, api, spark, streaming, download, analysis, dev)",
         ),
     ]
     return results

@@ -1,0 +1,42 @@
+# Phase 5 model candidates.
+#
+# Selection rule: candidates are compared on **validation average precision** at the default
+# threshold 0.5. The test partition is never scored here, so it cannot influence this choice.
+#
+# Imbalance handling is training-only:
+#   - logistic regression: class_weight="balanced"
+#   - random forest:       class_weight="balanced_subsample"
+#   - xgboost:             scale_pos_weight = negatives / positives, computed from y_train
+# No resampling (SMOTE or otherwise) is applied in this phase.
+
+random_seed: 42
+threshold: 0.5
+primary_metric: average_precision
+
+models:
+  logistic_regression:
+    enabled: true
+    params:
+      C: 1.0
+      max_iter: 2000
+      solver: lbfgs
+
+  random_forest:
+    enabled: true
+    params:
+      n_estimators: 300
+      max_depth: 12
+      min_samples_leaf: 2
+      max_features: sqrt
+      n_jobs: -1
+
+  xgboost:
+    enabled: true
+    params:
+      n_estimators: 400
+      max_depth: 4
+      learning_rate: 0.05
+      subsample: 0.9
+      colsample_bytree: 0.8
+      reg_lambda: 1.0
+      n_jobs: -1

@@ -1,0 +1,11 @@
+# Phase 6 threshold selection.
+#
+# Costs are RELATIVE and ILLUSTRATIVE ONLY. They are not real banking costs and must be
+# re-stated for any deployment. The ratio below treats a missed fraud as 100x more costly
+# than a false alarm, which is a stated assumption for this portfolio analysis.
+costs:
+  false_negative: 100.0
+  false_positive: 1.0
+
+# Candidate threshold search grid density.
+threshold_grid_size: 1001
